@@ -1,0 +1,8 @@
+{
+  "name": "Remix 따솜따솜의 소개 페이지",
+  "description": "따솜따솜의 따뜻하고 아기자기한 한 장짜리 자기소개 페이지입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

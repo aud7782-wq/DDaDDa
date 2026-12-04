@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Jua", "Gulim", "굴림", sans-serif;
+  --font-body: "Gowun Dodum", "Gulim", "굴림", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: #3e2723;
+    background-color: #fdf4f6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes sakura-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(var(--petal-sway, 40px), 48vh, 0) rotate(180deg);
+    opacity: 0.88;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, -30px), 112vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.sakura-petal-loop {
+  animation-name: sakura-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sakura-petal-loop {
+    display: none;
+  }
+}
